@@ -1,6 +1,6 @@
 {
   "name": "@sacercode/react-use-path",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "type": "module",
   "description": "React Path Hook",
   "author": "Sacercode",
@@ -20,9 +20,15 @@
   },
   "homepage": "https://sacercode.github.io/react-use-path/",
   "source": "src/index.js",
-  "main": "dist/index.cjs.js",
+  "main": "dist/index.cjs",
   "module": "dist/index.es.js",
-  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.es.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
   "engines": {
     "node": ">=8",
     "npm": ">=5"
@@ -37,7 +43,7 @@
     "predeploy": "npm run build && cd example && npm install && npm run build",
     "deploy": "gh-pages -d example/dist",
     "deploy:ci": "npm run predeploy && npm run deploy",
-    "publish": "npm publish --access public"
+    "release": "npm publish --access public"
   },
   "peerDependencies": {
     "react": ">=17.0.0"

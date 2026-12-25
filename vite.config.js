@@ -10,7 +10,8 @@ export default defineConfig({
       entry: resolve(__dirname, 'src/index.js'),
       name: 'UsePath',
       formats: ['es', 'cjs'],
-      fileName: (format) => `index.${format === 'es' ? 'es' : 'cjs'}.js`
+      // The package is "type": "module": Node only loads CommonJS from a .cjs file
+      fileName: (format) => format === 'es' ? 'index.es.js' : 'index.cjs'
     },
     rollupOptions: {
       // Assurez-vous d'externaliser les deps que vous ne voulez pas bundler
